@@ -1,0 +1,349 @@
+<body>
+  <main role="main" aria-labelledby="pageTitle" tabindex="-1" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; max-width: 480px; margin: 2rem auto; padding: 1rem; color: #222;">
+    <h1 id="pageTitle" style="text-align: center; color: #0078d7;">Carpool App Smoke Test</h1>
+    <section aria-label="User Authentication and Profiles" style="margin-top: 2rem; border: 1px solid #ddd; border-radius: 8px; padding: 1rem;">
+      <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem;">User Authentication and Profiles</h2>
+      <form id="authForm" aria-describedby="authDesc" novalidate>
+        <p id="authDesc" style="font-size: 0.9rem; color: #555;">Simulate sign-up or login with email or social media.</p>
+        <label for="emailInput" style="display: block; margin-bottom: 0.25rem;">Email address</label>
+        <input type="email" id="emailInput" name="email" required aria-required="true" placeholder="you@example.com" style="width: 100%; padding: 0.5rem; margin-bottom: 0.75rem; border: 1px solid #ccc; border-radius: 4px;" />
+        <fieldset style="margin-bottom: 0.75rem; border: none; padding: 0;">
+          <legend style="font-weight: 600; margin-bottom: 0.25rem;">Sign in with</legend>
+          <label style="margin-right: 1rem;">
+            <input type="radio" name="authMethod" value="email" checked /> Email
+          </label>
+          <label style="margin-right: 1rem;">
+            <input type="radio" name="authMethod" value="google" /> Google
+          </label>
+          <label>
+            <input type="radio" name="authMethod" value="facebook" /> Facebook
+          </label>
+        </fieldset>
+        <button type="submit" style="background-color: #0078d7; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Submit</button>
+        <p id="authMessage" role="alert" aria-live="polite" style="margin-top: 0.75rem; font-weight: 600;"></p>
+      </form>
+    </section>
+
+    <section aria-label="Ride Creation and Search" style="margin-top: 2rem; border: 1px solid #ddd; border-radius: 8px; padding: 1rem;">
+      <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Ride Creation and Search</h2>
+      <form id="rideForm" aria-describedby="rideDesc" novalidate>
+        <p id="rideDesc" style="font-size: 0.9rem; color: #555;">Create a ride offer or search for rides.</p>
+        <label for="originInput" style="display: block; margin-bottom: 0.25rem;">Origin</label>
+        <input type="text" id="originInput" name="origin" required aria-required="true" placeholder="City or address" style="width: 100%; padding: 0.5rem; margin-bottom: 0.75rem; border: 1px solid #ccc; border-radius: 4px;" />
+        <label for="destinationInput" style="display: block; margin-bottom: 0.25rem;">Destination</label>
+        <input type="text" id="destinationInput" name="destination" required aria-required="true" placeholder="City or address" style="width: 100%; padding: 0.5rem; margin-bottom: 0.75rem; border: 1px solid #ccc; border-radius: 4px;" />
+        <label for="dateInput" style="display: block; margin-bottom: 0.25rem;">Date</label>
+        <input type="date" id="dateInput" name="date" required aria-required="true" style="width: 100%; padding: 0.5rem; margin-bottom: 0.75rem; border: 1px solid #ccc; border-radius: 4px;" />
+        <label for="timeInput" style="display: block; margin-bottom: 0.25rem;">Time</label>
+        <input type="time" id="timeInput" name="time" required aria-required="true" style="width: 100%; padding: 0.5rem; margin-bottom: 0.75rem; border: 1px solid #ccc; border-radius: 4px;" />
+        <label for="seatsInput" style="display: block; margin-bottom: 0.25rem;">Available Seats (for drivers)</label>
+        <input type="number" id="seatsInput" name="seats" min="1" max="10" placeholder="Optional" style="width: 100%; padding: 0.5rem; margin-bottom: 0.75rem; border: 1px solid #ccc; border-radius: 4px;" />
+        <label for="priceInput" style="display: block; margin-bottom: 0.25rem;">Price (optional)</label>
+        <input type="number" id="priceInput" name="price" min="0" step="0.01" placeholder="USD" style="width: 100%; padding: 0.5rem; margin-bottom: 0.75rem; border: 1px solid #ccc; border-radius: 4px;" />
+        <button type="submit" style="background-color: #0078d7; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Submit Ride</button>
+        <p id="rideMessage" role="alert" aria-live="polite" style="margin-top: 0.75rem; font-weight: 600;"></p>
+      </form>
+    </section>
+
+    <section aria-label="Booking and Matching" style="margin-top: 2rem; border: 1px solid #ddd; border-radius: 8px; padding: 1rem;">
+      <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Booking and Matching</h2>
+      <p style="font-size: 0.9rem; color: #555;">Simulate booking requests and approvals.</p>
+      <button id="requestBookingBtn" style="background-color: #0078d7; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; margin-right: 1rem;">Request to Join Ride</button>
+      <button id="approveBookingBtn" style="background-color: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Approve Request</button>
+      <p id="bookingMessage" role="alert" aria-live="polite" style="margin-top: 0.75rem; font-weight: 600;"></p>
+    </section>
+
+    <section aria-label="Ride Management" style="margin-top: 2rem; border: 1px solid #ddd; border-radius: 8px; padding: 1rem;">
+      <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Ride Management</h2>
+      <p style="font-size: 0.9rem; color: #555;">View upcoming and past rides.</p>
+      <ul id="ridesList" style="list-style: none; padding-left: 0; max-height: 150px; overflow-y: auto; border: 1px solid #ccc; border-radius: 4px;">
+        <li style="padding: 0.5rem; border-bottom: 1px solid #eee;">No rides available.</li>
+      </ul>
+      <button id="cancelRideBtn" disabled style="background-color: #dc3545; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: not-allowed; margin-top: 0.75rem;">Cancel Selected Ride</button>
+      <p id="manageMessage" role="alert" aria-live="polite" style="margin-top: 0.75rem; font-weight: 600;"></p>
+    </section>
+
+    <section aria-label="In-App Messaging" style="margin-top: 2rem; border: 1px solid #ddd; border-radius: 8px; padding: 1rem;">
+      <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem;">In-App Messaging</h2>
+      <div id="chatContainer" style="border: 1px solid #ccc; border-radius: 4px; height: 150px; overflow-y: auto; padding: 0.5rem; background: #f9f9f9; font-size: 0.9rem;">
+        <p style="color: #666; font-style: italic;">No messages yet.</p>
+      </div>
+      <form id="chatForm" style="margin-top: 0.5rem;" aria-label="Send message">
+        <label for="chatInput" class="sr-only">Message input</label>
+        <input type="text" id="chatInput" name="message" placeholder="Type a message..." autocomplete="off" required aria-required="true" style="width: 80%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;" />
+        <button type="submit" style="width: 18%; background-color: #0078d7; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer; margin-left: 2%;">Send</button>
+      </form>
+    </section>
+
+    <section aria-label="Ratings and Reviews" style="margin-top: 2rem; border: 1px solid #ddd; border-radius: 8px; padding: 1rem;">
+      <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Ratings and Reviews</h2>
+      <form id="reviewForm" aria-describedby="reviewDesc" novalidate>
+        <p id="reviewDesc" style="font-size: 0.9rem; color: #555;">Submit a rating and review after a ride.</p>
+        <label for="ratingInput" style="display: block; margin-bottom: 0.25rem;">Rating</label>
+        <select id="ratingInput" name="rating" required aria-required="true" style="width: 100%; padding: 0.5rem; margin-bottom: 0.75rem; border: 1px solid #ccc; border-radius: 4px;">
+          <option value="" disabled selected>Select rating</option>
+          <option value="1">1 - Very Poor</option>
+          <option value="2">2 - Poor</option>
+          <option value="3">3 - Fair</option>
+          <option value="4">4 - Good</option>
+          <option value="5">5 - Excellent</option>
+        </select>
+        <label for="reviewInput" style="display: block; margin-bottom: 0.25rem;">Review</label>
+        <textarea id="reviewInput" name="review" rows="3" placeholder="Write your review here..." style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 0.75rem;"></textarea>
+        <button type="submit" style="background-color: #0078d7; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Submit Review</button>
+        <p id="reviewMessage" role="alert" aria-live="polite" style="margin-top: 0.75rem; font-weight: 600;"></p>
+      </form>
+    </section>
+  </main>
+
+  <style>
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    ul#ridesList li[aria-selected="true"] {
+      background-color: #0078d7;
+      color: white;
+      font-weight: 600;
+    }
+  </style>
+
+  <script>
+    (() => {
+      // Utility: sanitize text for insertion
+      function sanitize(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // Authentication form handling
+      const authForm = document.getElementById('authForm');
+      const authMessage = document.getElementById('authMessage');
+      authForm.addEventListener('submit', e => {
+        e.preventDefault();
+        authMessage.textContent = '';
+        const email = authForm.email.value.trim();
+        const method = authForm.authMethod.value;
+        if (!email) {
+          authMessage.textContent = 'Please enter a valid email address.';
+          authMessage.style.color = 'red';
+          return;
+        }
+        // Simulate async auth process
+        authMessage.style.color = '#0078d7';
+        authMessage.textContent = `Attempting to ${method === 'email' ? 'sign in' : 'authenticate'} with ${sanitize(email)} via ${sanitize(method)}...`;
+        setTimeout(() => {
+          authMessage.style.color = 'green';
+          authMessage.textContent = `Success! User authenticated with ${sanitize(method)}.`;
+        }, 1000);
+      });
+
+      // Ride creation and search form handling
+      const rideForm = document.getElementById('rideForm');
+      const rideMessage = document.getElementById('rideMessage');
+      const ridesList = document.getElementById('ridesList');
+      const cancelRideBtn = document.getElementById('cancelRideBtn');
+      const manageMessage = document.getElementById('manageMessage');
+
+      // In-memory rides store for smoke test
+      const rides = [];
+
+      rideForm.addEventListener('submit', e => {
+        e.preventDefault();
+        rideMessage.textContent = '';
+        const origin = rideForm.origin.value.trim();
+        const destination = rideForm.destination.value.trim();
+        const date = rideForm.date.value;
+        const time = rideForm.time.value;
+        if (!origin || !destination || !date || !time) {
+          rideMessage.style.color = 'red';
+          rideMessage.textContent = 'Please fill in all required fields.';
+          return;
+        }
+        const seats = rideForm.seats.value ? parseInt(rideForm.seats.value, 10) : null;
+        const price = rideForm.price.value ? parseFloat(rideForm.price.value).toFixed(2) : null;
+
+        const ride = {
+          id: Date.now().toString(),
+          origin,
+          destination,
+          date,
+          time,
+          seats,
+          price,
+          status: 'upcoming'
+        };
+        rides.push(ride);
+        updateRidesList();
+        rideMessage.style.color = 'green';
+        rideMessage.textContent = 'Ride offer created successfully.';
+        rideForm.reset();
+      });
+
+      function updateRidesList() {
+        ridesList.innerHTML = '';
+        if (rides.length === 0) {
+          const li = document.createElement('li');
+          li.textContent = 'No rides available.';
+          ridesList.appendChild(li);
+          cancelRideBtn.disabled = true;
+          return;
+        }
+        rides.forEach(ride => {
+          const li = document.createElement('li');
+          li.tabIndex = 0;
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', 'false');
+          li.style.cursor = 'pointer';
+          li.style.padding = '0.5rem';
+          li.style.borderBottom = '1px solid #eee';
+          li.textContent = `${ride.date} ${ride.time} - ${ride.origin} → ${ride.destination} ${ride.seats ? `(${ride.seats} seats)` : ''} ${ride.price ? `- $${ride.price}` : ''}`;
+          li.dataset.id = ride.id;
+          li.addEventListener('click', () => {
+            selectRide(li);
+          });
+          li.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              selectRide(li);
+            }
+          });
+          ridesList.appendChild(li);
+        });
+        cancelRideBtn.disabled = true;
+      }
+
+      let selectedRideId = null;
+      function selectRide(li) {
+        const previouslySelected = ridesList.querySelector('[aria-selected="true"]');
+        if (previouslySelected) {
+          previouslySelected.setAttribute('aria-selected', 'false');
+        }
+        li.setAttribute('aria-selected', 'true');
+        selectedRideId = li.dataset.id;
+        cancelRideBtn.disabled = false;
+        manageMessage.textContent = '';
+      }
+
+      cancelRideBtn.addEventListener('click', () => {
+        if (!selectedRideId) return;
+        const index = rides.findIndex(r => r.id === selectedRideId);
+        if (index !== -1) {
+          rides.splice(index, 1);
+          updateRidesList();
+          manageMessage.style.color = 'green';
+          manageMessage.textContent = 'Ride cancelled successfully.';
+          selectedRideId = null;
+          cancelRideBtn.disabled = true;
+        } else {
+          manageMessage.style.color = 'red';
+          manageMessage.textContent = 'Selected ride not found.';
+        }
+      });
+
+      // Booking and matching simulation
+      const requestBookingBtn = document.getElementById('requestBookingBtn');
+      const approveBookingBtn = document.getElementById('approveBookingBtn');
+      const bookingMessage = document.getElementById('bookingMessage');
+
+      let bookingRequested = false;
+      let bookingApproved = false;
+
+      requestBookingBtn.addEventListener('click', () => {
+        if (bookingRequested) {
+          bookingMessage.style.color = 'orange';
+          bookingMessage.textContent = 'Booking request already sent.';
+          return;
+        }
+        bookingRequested = true;
+        bookingApproved = false;
+        bookingMessage.style.color = '#0078d7';
+        bookingMessage.textContent = 'Booking request sent. Waiting for driver approval...';
+      });
+
+      approveBookingBtn.addEventListener('click', () => {
+        if (!bookingRequested) {
+          bookingMessage.style.color = 'red';
+          bookingMessage.textContent = 'No booking request to approve.';
+          return;
+        }
+        if (bookingApproved) {
+          bookingMessage.style.color = 'orange';
+          bookingMessage.textContent = 'Booking request already approved.';
+          return;
+        }
+        bookingApproved = true;
+        bookingMessage.style.color = 'green';
+        bookingMessage.textContent = 'Booking request approved. Notification sent to rider.';
+      });
+
+      // In-App Messaging simulation
+      const chatContainer = document.getElementById('chatContainer');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+
+      chatForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const msg = chatInput.value.trim();
+        if (!msg) return;
+        appendMessage('You', msg);
+        chatInput.value = '';
+        // Simulate driver reply
+        setTimeout(() => {
+          appendMessage('Driver', 'Thanks for your message. We will coordinate pickup.');
+        }, 1500);
+      });
+
+      function appendMessage(sender, message) {
+        if (chatContainer.querySelector('p') && chatContainer.querySelector('p').textContent === 'No messages yet.') {
+          chatContainer.innerHTML = '';
+        }
+        const p = document.createElement('p');
+        p.style.margin = '0.25rem 0';
+        p.innerHTML = `<strong>${sanitize(sender)}:</strong> ${sanitize(message)}`;
+        chatContainer.appendChild(p);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      }
+
+      // Ratings and Reviews simulation
+      const reviewForm = document.getElementById('reviewForm');
+      const reviewMessage = document.getElementById('reviewMessage');
+
+      reviewForm.addEventListener('submit', e => {
+        e.preventDefault();
+        reviewMessage.textContent = '';
+        const rating = reviewForm.rating.value;
+        const review = reviewForm.review.value.trim();
+        if (!rating) {
+          reviewMessage.style.color = 'red';
+          reviewMessage.textContent = 'Please select a rating.';
+          return;
+        }
+        // Simulate review submission
+        reviewMessage.style.color = '#0078d7';
+        reviewMessage.textContent = 'Submitting your review...';
+        setTimeout(() => {
+          reviewMessage.style.color = 'green';
+          reviewMessage.textContent = 'Thank you for your review!';
+          reviewForm.reset();
+        }, 1000);
+      });
+
+      // Initialize rides list on load
+      updateRidesList();
+    })();
+  </script>
+</body>
